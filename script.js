@@ -3,7 +3,7 @@
 // ==========================================
 (function () {
     const PARTICLE_COUNT = 80;
-    const LOVE_TEXTS = ['I love you', 'fitria', 'pangestuti', 'ily', '♡', 'luv u', 'fitria', 'pangestuti'];
+    const LOVE_TEXTS = ['I love you', 'love', 'lovee u', 'ily', '♡', 'luv u', 'lovee', 'love u'];
 
     // Parametric heart shape formula
     function heartX(t) {
@@ -175,7 +175,7 @@
         const pinPopupClose = document.getElementById('pin-popup-close');
 
         // DEFAULT PIN: Silakan ubah angka ini jika ingin PIN lain
-        const SECRET_PIN = "2612";
+        const SECRET_PIN = "0512";
 
         let pinAttempt = 0;
         let popupTimeout = null;
@@ -390,6 +390,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 // A. JIKA YANG DIKLIK ADALAH KARTU LAGU/VIDEO (Punya data-embed)
                 if (this.classList.contains('planet-card') && this.hasAttribute('data-embed')) {
+                    if (typeof window.muteSemuaVideoKenangan === 'function') {
+                        window.muteSemuaVideoKenangan(false);
+                    }
                     modalImg.style.display = 'none'; // Sembunyikan foto
                     modalIframe.style.display = 'block'; // Tampilkan alat musik/video
 
@@ -494,6 +497,9 @@ function bukaKado() {
         if (mainContent) mainContent.classList.remove('hidden');
 
         jalankanAnimasiScroll();
+        if (typeof window.aktifkanAutoplayVideoKenangan === 'function') {
+            window.aktifkanAutoplayVideoKenangan();
+        }
     }, 450);
 }
 
@@ -582,21 +588,39 @@ function ketikTeks(elemen, teks) {
 // ==========================================
 // 4. FUNGSI TOGGLE PLAY/PAUSE MUSIK (SPOTIFY STYLE)
 // ==========================================
-function toggleMusic() {
+function syncMusicIcons() {
     const bgMusic = document.getElementById('bg-music');
     const iconPlay = document.getElementById('icon-play');
     const iconPause = document.getElementById('icon-pause');
+    if (!bgMusic || !iconPlay || !iconPause) return;
 
+    if (bgMusic.paused) {
+        iconPlay.style.display = 'block';
+        iconPause.style.display = 'none';
+    } else {
+        iconPlay.style.display = 'none';
+        iconPause.style.display = 'block';
+    }
+}
+
+function toggleMusic() {
+    const bgMusic = document.getElementById('bg-music');
     if (!bgMusic) return;
 
     if (bgMusic.paused) {
-        bgMusic.play().catch(console.error);
-        iconPlay.style.display = 'none';
-        iconPause.style.display = 'block';
+        // Jika user menyalakan backsound secara manual, mute video kenangan agar suara tidak tabrakan
+        if (typeof window.muteSemuaVideoKenangan === 'function') {
+            window.muteSemuaVideoKenangan(false);
+        }
+        bgMusic.play().then(syncMusicIcons).catch(console.error);
+        syncMusicIcons();
     } else {
+        // User menjeda backsound secara manual, jangan auto-resume dari video
+        if (typeof window.resetStatusPauseBacksoundVideo === 'function') {
+            window.resetStatusPauseBacksoundVideo();
+        }
         bgMusic.pause();
-        iconPlay.style.display = 'block';
-        iconPause.style.display = 'none';
+        syncMusicIcons();
     }
 }
 
@@ -863,6 +887,10 @@ const STAGE_2_DURATION = 13000; // 13 detik total (7 detik tambahan) untuk tahap
 function bukaHalamanLilin() {
     const candlePage = document.getElementById('candle-page');
     if (!candlePage) return;
+
+    if (typeof window.muteSemuaVideoKenangan === 'function') {
+        window.muteSemuaVideoKenangan(true);
+    }
 
     // Reset state
     holdTime = 0;
@@ -1285,18 +1313,18 @@ function mulaiKembangApi() {
 
     // Jadwal peluncuran kembang api yang elegan & tidak berlebihan (~9.5 detik)
     const jadwal = [
-        { delay: 0,    x: 0.25, y: 0.26, heart: false },
-        { delay: 350,  x: 0.75, y: 0.24, heart: false },
-        { delay: 1100, x: 0.50, y: 0.20, heart: true  },
+        { delay: 0, x: 0.25, y: 0.26, heart: false },
+        { delay: 350, x: 0.75, y: 0.24, heart: false },
+        { delay: 1100, x: 0.50, y: 0.20, heart: true },
         { delay: 1900, x: 0.20, y: 0.32, heart: false },
         { delay: 2500, x: 0.80, y: 0.28, heart: false },
-        { delay: 3400, x: 0.36, y: 0.22, heart: true  },
+        { delay: 3400, x: 0.36, y: 0.22, heart: true },
         { delay: 4200, x: 0.66, y: 0.25, heart: false },
         { delay: 5100, x: 0.24, y: 0.24, heart: false },
-        { delay: 5800, x: 0.76, y: 0.22, heart: true  },
+        { delay: 5800, x: 0.76, y: 0.22, heart: true },
         { delay: 6800, x: 0.50, y: 0.18, heart: false },
         { delay: 7600, x: 0.32, y: 0.27, heart: false },
-        { delay: 8200, x: 0.68, y: 0.25, heart: true  }
+        { delay: 8200, x: 0.68, y: 0.25, heart: true }
     ];
 
     jadwal.forEach((item, idx) => {
@@ -1576,3 +1604,174 @@ function tutupSuratBotol() {
         });
     }, 1900);
 }
+
+// ==========================================
+// VIDEO MEMORIES: AUTOPLAY MUTED & SINKRONISASI BACKSOUND
+// ==========================================
+(function () {
+    let bgDijedaOlehVideo = false;
+
+    function perbaruiTampilanKartuVideo(card, isMuted) {
+        if (!card) return;
+        const btn = card.querySelector('.video-mute-btn');
+        card.classList.toggle('is-unmuted', !isMuted);
+        if (btn) {
+            btn.setAttribute('aria-pressed', (!isMuted).toString());
+            btn.setAttribute('aria-label', isMuted ? 'Nyalakan suara video' : 'Matikan suara video');
+        }
+    }
+
+    function jedaBacksoundSementara() {
+        const bgMusic = document.getElementById('bg-music');
+        if (!bgMusic) return;
+
+        if (!bgMusic.paused) {
+            bgDijedaOlehVideo = true;
+            bgMusic.pause();
+            syncMusicIcons();
+        }
+    }
+
+    function lanjutkanBacksoundJikaPerlu() {
+        const bgMusic = document.getElementById('bg-music');
+        if (!bgMusic || !bgDijedaOlehVideo) return;
+
+        bgDijedaOlehVideo = false;
+        bgMusic.play().then(syncMusicIcons).catch(() => { });
+        syncMusicIcons();
+    }
+
+    function muteSemuaVideoKenangan(lanjutkanBacksound) {
+        const semuaKartu = document.querySelectorAll('.video-memory-card');
+        semuaKartu.forEach((card) => {
+            const video = card.querySelector('.memory-video');
+            if (video) {
+                video.muted = true;
+            }
+            perbaruiTampilanKartuVideo(card, true);
+        });
+
+        if (lanjutkanBacksound) {
+            lanjutkanBacksoundJikaPerlu();
+        } else {
+            bgDijedaOlehVideo = false;
+        }
+    }
+
+    window.muteSemuaVideoKenangan = muteSemuaVideoKenangan;
+    window.resetStatusPauseBacksoundVideo = function () {
+        bgDijedaOlehVideo = false;
+    };
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const semuaKartu = document.querySelectorAll('.video-memory-card');
+        if (semuaKartu.length === 0) return;
+
+        semuaKartu.forEach((card) => {
+            const video = card.querySelector('.memory-video');
+            const btn = card.querySelector('.video-mute-btn');
+            const viewport = card.querySelector('.video-viewport');
+            if (!video) return;
+
+            // Pastikan selalu default muted & siap autoplay
+            video.defaultMuted = true;
+            video.muted = true;
+            video.playsInline = true;
+            perbaruiTampilanKartuVideo(card, true);
+
+            // Jika file video diganti dengan dimensi lain di kemudian hari, sesuaikan rasionya otomatis
+            video.addEventListener('loadedmetadata', function () {
+                if (!video.videoWidth || !video.videoHeight || !viewport) return;
+
+                if (video.classList.contains('video-rotate-ccw')) {
+                    // Pertahankan koreksi rotasi khusus untuk rekaman 480x848 landscape
+                    if (video.videoWidth === 480 && video.videoHeight === 848) return;
+                    video.classList.remove('video-rotate-ccw');
+                }
+
+                viewport.style.aspectRatio = video.videoWidth + ' / ' + video.videoHeight;
+            });
+
+            if (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+
+                    if (video.muted) {
+                        // Matikan suara video lain terlebih dahulu tanpa menyalakan backsound di sela-selanya
+                        semuaKartu.forEach((otherCard) => {
+                            if (otherCard === card) return;
+                            const otherVideo = otherCard.querySelector('.memory-video');
+                            if (otherVideo) otherVideo.muted = true;
+                            perbaruiTampilanKartuVideo(otherCard, true);
+                        });
+
+                        jedaBacksoundSementara();
+                        video.muted = false;
+                        video.volume = 1;
+                        video.play().catch(() => { });
+                        perbaruiTampilanKartuVideo(card, false);
+                    } else {
+                        video.muted = true;
+                        perbaruiTampilanKartuVideo(card, true);
+
+                        const masihAdaYangUnmute = Array.from(semuaKartu).some((c) => {
+                            const v = c.querySelector('.memory-video');
+                            return v && !v.muted;
+                        });
+
+                        if (!masihAdaYangUnmute) {
+                            lanjutkanBacksoundJikaPerlu();
+                        }
+                    }
+                });
+            }
+        });
+
+        // Observer agar video otomatis berputar mulus saat mendekati layar & kembali mute jika dilewati jauh
+        const videoObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                const video = entry.target;
+                const card = video.closest('.video-memory-card');
+
+                if (entry.isIntersecting) {
+                    if (video.paused) {
+                        video.play().catch(() => { });
+                    }
+                } else {
+                    if (!video.muted) {
+                        video.muted = true;
+                        perbaruiTampilanKartuVideo(card, true);
+
+                        const masihAdaYangUnmute = Array.from(semuaKartu).some((c) => {
+                            const v = c.querySelector('.memory-video');
+                            return v && !v.muted;
+                        });
+                        if (!masihAdaYangUnmute) {
+                            lanjutkanBacksoundJikaPerlu();
+                        }
+                    }
+                    if (!video.paused) {
+                        video.pause();
+                    }
+                }
+            });
+        }, {
+            threshold: 0.05,
+            rootMargin: '250px 0px 250px 0px'
+        });
+
+        window.aktifkanAutoplayVideoKenangan = function () {
+            semuaKartu.forEach((card) => {
+                const video = card.querySelector('.memory-video');
+                if (!video) return;
+                videoObserver.observe(video);
+            });
+        };
+
+        // Jika main-content sudah terbuka tanpa lewat bukaKado (misal saat testing)
+        const mainContent = document.getElementById('main-content');
+        if (mainContent && !mainContent.classList.contains('hidden')) {
+            window.aktifkanAutoplayVideoKenangan();
+        }
+    });
+})();
