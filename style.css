@@ -543,25 +543,21 @@ body {
     text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
 }
 
-/* Jarak Orbit untuk 5 kartu agar saling berdekatan namun tetap nyaman dilihat */
+/* Jarak Orbit untuk 4 kartu agar saling berdekatan namun tetap nyaman dilihat */
 .item1 {
-    transform: rotateY(0deg) translateZ(340px);
+    transform: rotateY(0deg) translateZ(170px);
 }
 
 .item2 {
-    transform: rotateY(72deg) translateZ(340px);
+    transform: rotateY(90deg) translateZ(170px);
 }
 
 .item3 {
-    transform: rotateY(144deg) translateZ(340px);
+    transform: rotateY(180deg) translateZ(170px);
 }
 
 .item4 {
-    transform: rotateY(216deg) translateZ(340px);
-}
-
-.item5 {
-    transform: rotateY(288deg) translateZ(340px);
+    transform: rotateY(270deg) translateZ(170px);
 }
 
 /* =========================================
@@ -681,7 +677,7 @@ body {
 }
 
 /* =========================================
-   GALERI SCROLL KE SAMPING 9:16 (Slide 4)
+   GALERI SCROLL KE SAMPING 3:4 (Slide 4)
 ========================================= */
 .gallery-scroll {
     display: flex;
@@ -759,8 +755,8 @@ body {
 .scratch-card {
     position: relative;
     flex: 0 0 auto;
-    width: 220px;
-    aspect-ratio: 9 / 16;
+    width: 260px;
+    aspect-ratio: 3 / 4;
     border-radius: 10px;
     border: 2px solid rgba(255, 255, 255, 0.3) !important;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5) !important;
@@ -1074,25 +1070,21 @@ body {
         font-size: 0.95rem;
     }
 
-    /* Menyesuaikan jarak orbit di HP untuk 5 kartu */
+    /* Menyesuaikan jarak orbit di HP untuk 4 kartu */
     .item1 {
-        transform: rotateY(0deg) translateZ(200px);
+        transform: rotateY(0deg) translateZ(140px);
     }
 
     .item2 {
-        transform: rotateY(72deg) translateZ(200px);
+        transform: rotateY(90deg) translateZ(140px);
     }
 
     .item3 {
-        transform: rotateY(144deg) translateZ(200px);
+        transform: rotateY(180deg) translateZ(140px);
     }
 
     .item4 {
-        transform: rotateY(216deg) translateZ(200px);
-    }
-
-    .item5 {
-        transform: rotateY(288deg) translateZ(200px);
+        transform: rotateY(270deg) translateZ(140px);
     }
 
     #main-content {
@@ -1120,6 +1112,17 @@ body {
 
     .glass-panel .scroll-hint {
         font-size: 0.7rem;
+    }
+
+    .gallery-scroll {
+        margin-inline: -16px;
+        padding: 20px 18px;
+        gap: 16px;
+    }
+
+    .scratch-card {
+        width: 78vw;
+        max-width: 310px;
     }
 
     .polaroid-grid {
@@ -1899,27 +1902,27 @@ body {
     z-index: 2;
 }
 
-/* --- TINGKAT ATAS --- */
+/* --- TINGKAT ATAS (Strawberry Cream & Dark Chocolate Ganache) --- */
 .cake-tier-top {
     position: relative;
     width: 156px;
     height: 60px;
     background: linear-gradient(
         90deg,
-        #ecd4dc 0%,
-        #fffaf7 24%,
-        #fff6f2 58%,
-        #f4dfe6 84%,
-        #dfc1cc 100%
+        #d98299 0%,
+        #ffd4e0 24%,
+        #ffc2d3 58%,
+        #eb9eb4 84%,
+        #c76f87 100%
     );
     border-radius: 12px 12px 16px 16px / 7px 7px 10px 10px;
     box-shadow:
-        inset 0 -5px 10px rgba(190, 120, 145, 0.18),
-        0 6px 14px rgba(55, 15, 35, 0.25);
+        inset 0 -5px 10px rgba(95, 35, 50, 0.22),
+        0 6px 14px rgba(35, 12, 8, 0.35);
     z-index: 4;
 }
 
-/* Permukaan elips glaze atas */
+/* Permukaan elips coklat ganache atas */
 .tier-top-surface {
     position: absolute;
     top: -9px;
@@ -1927,12 +1930,12 @@ body {
     width: 100%;
     height: 19px;
     border-radius: 50%;
-    background: radial-gradient(ellipse at 42% 38%, #ffe9f0 0%, #ffc2d4 58%, #f39ab6 100%);
-    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.7);
+    background: radial-gradient(ellipse at 42% 38%, #6d3e2b 0%, #452317 58%, #2a120a 100%);
+    box-shadow: inset 0 2px 4px rgba(255, 220, 195, 0.32);
     z-index: 2;
 }
 
-/* Lelehan glaze stroberi */
+/* Lelehan coklat ganache */
 .tier-drips-svg {
     position: absolute;
     top: 0;
@@ -1940,10 +1943,10 @@ body {
     width: 100%;
     height: 32px;
     z-index: 3;
-    filter: drop-shadow(0 2px 2px rgba(175, 85, 115, 0.22));
+    filter: drop-shadow(0 2px 3px rgba(38, 14, 8, 0.38));
 }
 
-/* Krim & stroberi mungil di puncak kue */
+/* Krim coklat & stroberi segar di puncak kue */
 .cake-top-berries {
     position: absolute;
     top: -13px;
@@ -1967,18 +1970,22 @@ body {
     width: 13px;
     height: 11px;
     border-radius: 50% 50% 42% 42%;
-    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #fff1f5 65%, #e8cad4 100%);
-    box-shadow: 0 2px 3px rgba(120, 50, 75, 0.2);
+    background: radial-gradient(circle at 35% 30%, #8f5841 0%, #5e3322 65%, #3a1d12 100%);
+    box-shadow: 0 2px 3px rgba(30, 10, 6, 0.38);
 }
 
 .mini-berry {
     position: relative;
     display: block;
-    width: 13px;
-    height: 14px;
-    background: radial-gradient(circle at 35% 35%, #ff8da6 0%, #e83a62 58%, #b51d42 100%);
+    width: 14px;
+    height: 15px;
+    background:
+        radial-gradient(circle at 38% 48%, rgba(255, 235, 190, 0.85) 0.7px, transparent 1.1px),
+        radial-gradient(circle at 64% 62%, rgba(255, 235, 190, 0.8) 0.7px, transparent 1.1px),
+        radial-gradient(circle at 46% 74%, rgba(255, 235, 190, 0.8) 0.7px, transparent 1.1px),
+        radial-gradient(circle at 35% 35%, #ff7b96 0%, #e02850 56%, #9e1233 100%);
     border-radius: 46% 46% 52% 52% / 38% 38% 62% 62%;
-    box-shadow: 0 2px 4px rgba(110, 20, 45, 0.3);
+    box-shadow: 0 2px 4px rgba(70, 10, 24, 0.42);
 }
 
 /* Daun kecil di atas stroberi */
@@ -1988,13 +1995,13 @@ body {
     top: -3px;
     left: 50%;
     transform: translateX(-50%);
-    width: 9px;
+    width: 10px;
     height: 4px;
-    background: #6abf7b;
+    background: #5cb86e;
     border-radius: 50% 50% 10% 10%;
 }
 
-/* Pita Coquette di tengah tingkat atas */
+/* Pita Stroberi-Coklat di tengah tingkat atas */
 .cake-ribbon-bow {
     position: absolute;
     bottom: 11px;
@@ -2010,9 +2017,9 @@ body {
     top: 2px;
     width: 14px;
     height: 10px;
-    background: linear-gradient(135deg, #ffb6c9, #eb6b92);
+    background: linear-gradient(135deg, #ff6b8b, #c9264c);
     border-radius: 50% 50% 45% 45%;
-    box-shadow: 0 2px 4px rgba(140, 45, 75, 0.28);
+    box-shadow: 0 2px 4px rgba(75, 18, 30, 0.35);
 }
 
 .bow-loop.left {
@@ -2030,7 +2037,7 @@ body {
     top: 9px;
     width: 4px;
     height: 13px;
-    background: linear-gradient(180deg, #eb6b92, #ffb6c9);
+    background: linear-gradient(180deg, #c9264c, #ff6b8b);
     border-radius: 2px;
 }
 
@@ -2052,11 +2059,11 @@ body {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #ffe5ed, #e8658e);
-    box-shadow: 0 1px 3px rgba(100, 25, 50, 0.35);
+    background: radial-gradient(circle at 35% 35%, #7c4835, #3a1d12);
+    box-shadow: 0 1px 3px rgba(45, 15, 10, 0.45);
 }
 
-/* Untaian mutiara krim di pertemuan 2 tingkat */
+/* Untaian krim stroberi & coklat berselang-seling di pertemuan 2 tingkat */
 .tier-seam-pearls {
     position: absolute;
     bottom: -5px;
@@ -2072,11 +2079,15 @@ body {
     width: 13px;
     height: 10px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #fff2f6 62%, #dfb9c6 100%);
-    box-shadow: 0 2px 3px rgba(110, 45, 68, 0.22);
+    background: radial-gradient(circle at 35% 30%, #fff0f5 0%, #ffc4d6 60%, #d97e99 100%);
+    box-shadow: 0 2px 3px rgba(45, 16, 12, 0.32);
 }
 
-/* --- TINGKAT BAWAH --- */
+.tier-seam-pearls span:nth-child(even) {
+    background: radial-gradient(circle at 35% 30%, #8c553f 0%, #593020 62%, #33180f 100%);
+}
+
+/* --- TINGKAT BAWAH (Dark Chocolate Sponge) --- */
 .cake-tier-bottom {
     position: relative;
     width: 224px;
@@ -2084,20 +2095,20 @@ body {
     margin-top: -6px;
     background: linear-gradient(
         90deg,
-        #dba4b7 0%,
-        #ffe3ec 25%,
-        #ffd4e2 58%,
-        #f2bacb 84%,
-        #cb8da2 100%
+        #3a1d13 0%,
+        #6e3e2c 25%,
+        #5a3021 58%,
+        #462418 84%,
+        #2b130b 100%
     );
     border-radius: 14px 14px 16px 16px / 9px 9px 10px 10px;
     box-shadow:
-        inset 0 -6px 12px rgba(155, 75, 102, 0.22),
-        0 8px 18px rgba(0, 0, 0, 0.38);
+        inset 0 -6px 12px rgba(20, 6, 4, 0.42),
+        0 8px 18px rgba(0, 0, 0, 0.45);
     z-index: 3;
 }
 
-/* Permukaan elips tingkat bawah tempat tingkat atas berpijak */
+/* Permukaan elips krim stroberi tingkat bawah tempat tingkat atas berpijak */
 .tier-bottom-ledge {
     position: absolute;
     top: -10px;
@@ -2105,12 +2116,12 @@ body {
     width: 100%;
     height: 22px;
     border-radius: 50%;
-    background: radial-gradient(ellipse at 50% 45%, #ffdbe7 0%, #f7b8cc 68%, #e49bb2 100%);
+    background: radial-gradient(ellipse at 50% 45%, #ffd9e5 0%, #f5a6be 68%, #cc728c 100%);
     box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.55);
     z-index: 1;
 }
 
-/* Renda krim vintage di tingkat bawah */
+/* Renda krim stroberi di tingkat bawah */
 .tier-garland-svg {
     position: absolute;
     top: 12px;
@@ -2120,7 +2131,7 @@ body {
     z-index: 3;
 }
 
-/* Untaian mutiara krim dasar kue */
+/* Untaian mutiara krim dasar kue (stroberi & coklat) */
 .tier-base-pearls {
     position: absolute;
     bottom: -4px;
@@ -2136,8 +2147,12 @@ body {
     width: 14px;
     height: 10px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #fff0f5 60%, #dbb2c0 100%);
-    box-shadow: 0 2px 3px rgba(90, 30, 52, 0.25);
+    background: radial-gradient(circle at 35% 30%, #fff0f5 0%, #ffc4d6 60%, #d47a96 100%);
+    box-shadow: 0 2px 3px rgba(35, 12, 8, 0.38);
+}
+
+.tier-base-pearls span:nth-child(even) {
+    background: radial-gradient(circle at 35% 30%, #8c553f 0%, #593020 62%, #33180f 100%);
 }
 
 /* --- PIRING PENYANGGA KUE PORSELEN (CAKE STAND) --- */
@@ -2961,193 +2976,5 @@ body {
 
     .signoff-name {
         font-size: 1.8rem;
-    }
-}
-
-/* =========================================
-   VIDEO MEMORIES SECTION (RASIO ASLI TIAP VIDEO)
-========================================= */
-.video-memories-section {
-    max-width: 720px;
-}
-
-.video-section-heading {
-    line-height: 0.82;
-    margin-bottom: 36px;
-    color: #ffb6c1;
-}
-
-.video-heading-main {
-    font-size: 2em;
-    display: block;
-}
-
-.video-heading-sub {
-    font-size: 1.2em;
-    display: block;
-    opacity: 0.92;
-    transform: translateX(38px);
-    color: #ffffff;
-}
-
-.video-memories-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px 22px;
-    align-items: start;
-    width: 100%;
-}
-
-.video-memory-card {
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-}
-
-.video-memory-card--wide {
-    grid-column: 1 / -1;
-}
-
-.video-viewport {
-    position: relative;
-    width: 100%;
-    border-radius: 14px;
-    overflow: hidden;
-    background: #080614;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
-    transition: border-color 0.35s ease, box-shadow 0.35s ease;
-}
-
-.video-memory-card.is-unmuted .video-viewport {
-    border-color: rgba(255, 182, 193, 0.65);
-    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.52), 0 0 22px rgba(255, 182, 193, 0.16);
-}
-
-/* Rasio presisi sesuai dimensi asli masing-masing video */
-.video-viewport--landscape {
-    aspect-ratio: 848 / 480;
-}
-
-.video-viewport--v2 {
-    aspect-ratio: 464 / 832;
-}
-
-.video-viewport--v3 {
-    aspect-ratio: 576 / 1024;
-}
-
-.memory-video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* Koreksi orientasi video 1 (terekam landscape di dalam stream 480x848) */
-.video-viewport--landscape .video-rotate-ccw {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: calc(100% * 480 / 848);
-    height: calc(100% * 848 / 480);
-    transform: translate(-50%, -50%) rotate(-90deg) scale(1.008);
-    object-fit: cover;
-}
-
-/* Tombol Mute / Unmute */
-.video-mute-btn {
-    position: absolute;
-    right: 12px;
-    bottom: 12px;
-    z-index: 3;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.26);
-    background: rgba(10, 8, 22, 0.66);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    padding: 0;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
-    -webkit-tap-highlight-color: transparent;
-    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
-}
-
-.video-mute-btn:hover {
-    background: rgba(24, 18, 46, 0.84);
-    border-color: rgba(255, 182, 193, 0.6);
-    transform: scale(1.05);
-}
-
-.video-mute-btn:active {
-    transform: scale(0.94);
-}
-
-.video-mute-btn svg {
-    width: 18px;
-    height: 18px;
-    pointer-events: none;
-}
-
-.video-mute-btn .icon-vol-on {
-    display: none;
-}
-
-.video-memory-card.is-unmuted .video-mute-btn {
-    background: rgba(255, 182, 193, 0.92);
-    border-color: #ffd6e0;
-    color: #1c1026;
-}
-
-.video-memory-card.is-unmuted .video-mute-btn .icon-vol-off {
-    display: none;
-}
-
-.video-memory-card.is-unmuted .video-mute-btn .icon-vol-on {
-    display: block;
-}
-
-/* Caption Romantis di Bawah Tiap Video */
-.video-caption {
-    margin-top: 12px;
-    padding-left: 12px;
-    border-left: 1.5px solid rgba(255, 182, 193, 0.45);
-    text-align: left;
-    font-family: 'Outfit', sans-serif;
-    font-size: 0.92rem;
-    font-weight: 300;
-    line-height: 1.62;
-    color: rgba(255, 255, 255, 0.88);
-}
-
-@media (max-width: 560px) {
-    .video-section-heading {
-        margin-bottom: 28px;
-    }
-
-    .video-heading-sub {
-        transform: translateX(26px);
-    }
-
-    .video-memories-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-    }
-
-    .video-memory-card:not(.video-memory-card--wide) {
-        max-width: 295px;
-        margin-inline: auto;
-    }
-
-    .video-caption {
-        font-size: 0.88rem;
-        line-height: 1.58;
     }
 }
